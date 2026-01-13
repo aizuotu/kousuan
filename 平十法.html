@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>平十法出题模板</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+    #app {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      margin: 10px 0;
+    }
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .ctrl select,
+    .ctrl button {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    .ctrl button {
+      background: #07c160;
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .ctrl button:hover {
+      background: #06a050;
+    }
+    .paper {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), 1fr);
+      gap: 30px;
+    }
+    .card {
+      width: 180px;
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    /* 背景图 */
+    .bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* 数字格子：覆盖在背景图上 */
+    .cell {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      line-height: 40px;
+      box-sizing: border-box;
+    }
+
+    /* 被减数位置 */
+    .minuend {
+      left: 13px;
+      top: 12px;
+      transform: translateY(1px);
+    }
+
+    /* 减数位置 */
+    .subtrahend {
+      left: 73px;
+      top: 12px;
+      transform: translateY(1px);
+    }
+
+    @media print {
+      .ctrl { display: none; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+   <div class="nav-bar">
+    <a href="index.html">🏠 返回首页</a>
+    <a href="grade_pages/kindergarten.html">📚 返回幼升小专题</a>
+    <span style="float:right;">Emoji看图写数</span>
+  </div>
+
+  <style>
+    .nav-bar {
+      background-color: #f0f2f5;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .nav-bar a {
+      color: #007acc;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <div id="app">
+    <h1>平十法出题模板</h1>
+
+    <div class="ctrl">
+      <select v-model="count">
+        <option value="6">6题</option>
+        <option value="9">9题</option>
+        <option value="12">12题</option>
+      </select>
+      <select v-model="cols">
+        <option value="2">2列</option>
+        <option value="3">3列</option>
+      </select>
+      <button @click="generate">生成题目</button>
+      <button @click="print">打印</button>
+    </div>
+
+    <div class="paper" v-if="list.length" :style="{ '--cols': cols }">
+      <div class="card" v-for="(g, i) in list" :key="i">
+        <!-- 背景图 -->
+        <img class="bg-img" src="./未标题-2.png" alt="平十法模板">
+
+        <!-- 被减数（如 15） -->
+        <div class="cell minuend">{{ g.a }}</div>
+
+        <!-- 减数（如 8） -->
+        <div class="cell subtrahend">{{ g.b }}</div>
+      </div>
+    </div>
+
+    <div v-else style="text-align:center;padding:40px;color:#999">
+      请点击“生成题目”
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return {
+          count: 6,
+          cols: 3,
+          list: []
+        };
+      },
+      methods: {
+        generate() {
+          const arr = [];
+          // 合法的被减数：个位为 1~8，即 11~18
+          const validMinuends = [11, 12, 13, 14, 15, 16, 17, 18];
+          
+          for (let i = 0; i < this.count; i++) {
+            // 随机选一个合法被减数
+            const a = validMinuends[Math.floor(Math.random() * validMinuends.length)];
+            const unit = a % 10; // 个位数（1~8）
+            
+            // 减数范围：[unit + 1, 9]
+            const b = this.rand(unit + 1, 9);
+            
+            arr.push({ a, b });
+          }
+          this.list = arr;
+        },
+        rand(min, max) {
+          if (min > max) {
+            // 安全兜底（理论上不会触发）
+            return 9;
+          }
+          return Math.floor(Math.random() * (max - min + 1)) + min;
+        },
+        print() {
+          window.print();
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

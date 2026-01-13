@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>题目管理器功能测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { background: #f5f5f5; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; background: #007acc; color: white; border: none; cursor: pointer; }
+        .result { background: white; padding: 10px; margin: 10px 0; border-left: 4px solid #007acc; }
+    </style>
+</head>
+<body>
+    <h1>题目管理器功能测试</h1>
+    
+    <div class="test-section">
+        <h2>1. 测试题目管理器加载</h2>
+        <button onclick="testManager()">测试管理器</button>
+        <div id="test1" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. 测试题目生成</h2>
+        <button onclick="testQuestionGeneration()">生成测试题目</button>
+        <div id="test2" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. 链接到实际页面</h2>
+        <p><a href="10以内加减法运算.html" target="_blank">测试10以内加减法页面</a></p>
+        <p><a href="100以内加减法填空.html" target="_blank">测试100以内加减法页面</a></p>
+    </div>
+
+    <script src="utils/questionManager.js"></script>
+    <script>
+        function testManager() {
+            try {
+                const manager = new QuestionManager({
+                    grade: '测试年级',
+                    subject: '数学',
+                    defaultCount: 10
+                });
+                document.getElementById('test1').innerHTML = 
+                    '✅ 题目管理器加载成功！<br>' +
+                    '班级: ' + manager.config.grade + '<br>' +
+                    '科目: ' + manager.config.subject;
+            } catch (e) {
+                document.getElementById('test1').innerHTML = '❌ 管理器加载失败: ' + e.message;
+            }
+        }
+        
+        function testQuestionGeneration() {
+            try {
+                const manager = new QuestionManager({
+                    grade: '一年级',
+                    subject: '数学',
+                    defaultCount: 5
+                });
+                
+                const testQuestions = [
+                    { html: '5 + 3 = <span style="border-bottom:1px solid #000; padding:0 10px; min-width:30px; display:inline-block;">&nbsp;</span>', answer: 8 },
+                    { html: '9 - 4 = <span style="border-bottom:1px solid #000; padding:0 10px; min-width:30px; display:inline-block;">&nbsp;</span>', answer: 5 },
+                    { html: '7 + 2 = <span style="border-bottom:1px solid #000; padding:0 10px; min-width:30px; display:inline-block;">&nbsp;</span>', answer: 9 }
+                ];
+                
+                const result = manager.generateNewPage(testQuestions, {
+                    title: '测试题目 - 5题',
+                    grade: '一年级',
+                    count: 3
+                });
+                
+                document.getElementById('test2').innerHTML = 
+                    '✅ 题目生成成功！<br>' +
+                    '页面ID: ' + result.id + '<br>' +
+                    '标题: ' + result.title + '<br>' +
+                    '请检查新打开的窗口';
+            } catch (e) {
+                document.getElementById('test2').innerHTML = '❌ 题目生成失败: ' + e.message;
+            }
+        }
+        
+        // 自动测试管理器加载
+        window.onload = testManager;
+    </script>
+</body>
+</html>

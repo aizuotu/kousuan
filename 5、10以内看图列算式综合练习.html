@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>5以内/10以内 看图列算式（加法+减法综合版）</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+    #app {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      margin: 10px 0;
+    }
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .ctrl select, .ctrl input, .ctrl button, .ctrl label {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    .ctrl label {
+      margin: 0;
+      padding: 0;
+      font-weight: normal;
+    }
+    .ctrl button {
+      background: #07c160;
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .ctrl button:hover {
+      background: #06a050;
+    }
+    .paper {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+    .paper.cols3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .card {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: #fafafa;
+    }
+    .pics-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 180px;
+      justify-content: space-between;
+    }
+    .pic-box {
+      width: 85px;
+      height: 48px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 14px;
+      background: #fff;
+      padding: 2px;
+      box-sizing: border-box;
+    }
+    .brace {
+      font-family: monospace;
+      font-size: 60px;
+      line-height: 1;
+      transform: rotate(-90deg) scale(1, 1.5);
+      transform-origin: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      color: #333;
+      height: 24px;
+    }
+    .sum-box {
+      width: 60px;
+      height: 36px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      background: #fff;
+      margin-top: 2px;
+    }
+    .blank-formula {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .cell {
+      width: 40px;
+      height: 40px;
+      border: 1px dashed #666;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    @media print {
+      .ctrl { display: none; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+   <div class="nav-bar">
+    <a href="index.html">🏠 返回首页</a>
+    <a href="grade_pages/kindergarten.html">📚 返回幼升小专题</a>
+    <span style="float:right;">Emoji看图写数</span>
+  </div>
+
+  <style>
+    .nav-bar {
+      background-color: #f0f2f5;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .nav-bar a {
+      color: #007acc;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <div id="app">
+    <h1>5以内/10以内 看图列算式（加法+减法综合版）</h1>
+
+    <div class="ctrl">
+      <select v-model="range">
+        <option value="5">5以内</option>
+        <option value="10">10以内</option>
+      </select>
+
+      <label>加法题数：</label>
+      <input type="number" v-model.number="addCount" min="0" max="30">
+
+      <label>减法题数：</label>
+      <input type="number" v-model.number="subCount" min="0" max="30">
+
+      <select v-model="cols">
+        <option value="2">两栏</option>
+        <option value="3">三栏</option>
+      </select>
+
+      <button @click="generate">生成题目</button>
+      <button @click="print">打印</button>
+    </div>
+
+    <div class="paper" :class="{cols3: cols == 3}" v-if="list.length">
+      <div class="card" v-for="(g, i) in list" :key="i">
+        <!-- 加法 -->
+        <template v-if="g.type === 'addition'">
+          <div class="pics-row">
+            <div class="pic-box">
+              <span v-for="n in g.a" :key="'a-'+i+'-'+n">{{ g.emoji }}</span>
+            </div>
+            <div class="pic-box">
+              <span v-for="n in g.b" :key="'b-'+i+'-'+n">{{ g.emoji }}</span>
+            </div>
+          </div>
+          <span class="brace">{</span>
+          <div class="sum-box">?</div>
+          <div class="blank-formula">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+          </div>
+        </template>
+        <!-- 减法 -->
+        <template v-else>
+          <div class="pics-row">
+            <div class="pic-box">
+              <template v-if="g.unknownPart === 'left'">
+                <span>?</span>
+              </template>
+              <template v-else>
+                <span v-for="n in g.a" :key="'a-'+i+'-'+n">{{ g.emoji }}</span>
+              </template>
+            </div>
+            <div class="pic-box">
+              <template v-if="g.unknownPart === 'right'">
+                <span>?</span>
+              </template>
+              <template v-else>
+                <span v-for="n in g.b" :key="'b-'+i+'-'+n">{{ g.emoji }}</span>
+              </template>
+            </div>
+          </div>
+          <span class="brace">{</span>
+          <div class="sum-box">{{ g.sum }}</div>
+          <div class="blank-formula">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div v-else style="text-align:center;padding:40px;color:#999">请点击“生成题目”</div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return {
+          range: '5',
+          addCount: 6,
+          subCount: 6,
+          cols: 2,
+          list: []
+        };
+      },
+      methods: {
+        generate() {
+          const n = parseInt(this.range, 10);
+          if (n !== 5 && n !== 10) return;
+          const emojis = [
+            '🐶', '🐱', '🐰', '🦊', '🐼', '🐨', '🦁', '🐯', '🐸', '🐵',
+            '🍎', '🍌', '🍊', '🍇', '🍓', '🍉', '🍒', '🍍', '🥝', '🍋',
+            '👦', '👧', '👨', '👩', '👶', '👴', '👵', '🧑', '🧒', '🧓'
+          ];
+          const problems = [];
+
+          // 生成加法题：a + b = sum，sum ∈ [2, n]
+          for (let i = 0; i < this.addCount; i++) {
+            let sum, a, b;
+            do {
+              sum = this.rand(2, n);
+              a = this.rand(1, sum - 1);
+              b = sum - a;
+            } while (a < 1 || b < 1 || sum > n);
+            problems.push({
+              type: 'addition',
+              emoji: emojis[this.rand(0, emojis.length - 1)],
+              a: a,
+              b: b,
+              sum: sum
+            });
+          }
+
+          // 生成减法题：总数已知，隐藏左或右部分
+          for (let i = 0; i < this.subCount; i++) {
+            let sum, a, b;
+            do {
+              sum = this.rand(2, n);
+              a = this.rand(1, sum - 1);
+              b = sum - a;
+            } while (a < 1 || b < 1 || sum > n);
+            const unknownPart = Math.random() < 0.5 ? 'left' : 'right';
+            problems.push({
+              type: 'subtraction',
+              emoji: emojis[this.rand(0, emojis.length - 1)],
+              a: a,
+              b: b,
+              sum: sum,
+              unknownPart: unknownPart
+            });
+          }
+
+          // 随机打乱顺序
+          this.list = this.shuffle(problems);
+        },
+        rand(min, max) {
+          if (min > max) return min;
+          return Math.floor(Math.random() * (max - min + 1)) + min;
+        },
+        shuffle(array) {
+          const result = [...array];
+          for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
+          }
+          return result;
+        },
+        print() {
+          window.print();
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
+``` [ ](t) 
+
+

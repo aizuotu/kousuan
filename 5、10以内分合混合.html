@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>5以内/10以内 分合混合练习</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;margin:0;background:#fff;color:#333}
+    #app{max-width:900px;margin:0 auto;padding:20px}
+    h1{text-align:center;font-size:26px;margin:10px 0}
+    .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:15px}
+    .ctrl select,.ctrl button{padding:8px 12px;font-size:14px}
+    .ctrl button{background:#07c160;color:#fff;border:0;border-radius:4px;cursor:pointer}
+    .ctrl button:hover{background:#06a050}
+    .paper{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+    .paper.cols3{grid-template-columns:repeat(3,1fr)}
+    .card{border:1px solid #ccc;border-radius:8px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fafafa}
+    .top-row,.bottom-row{display:flex;align-items:center;gap:8px}
+    .slash-box{height:20px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;color:#666;letter-spacing:12px}
+    .cell{width:40px;height:40px;border:1px solid #999;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;background:#fff}
+    .blank{border-style:dashed;background:#fff}
+    @media print{
+      .ctrl{display:none}
+      body{background:#fff}
+    }
+  </style>
+</head>
+<body>
+   <div class="nav-bar">
+    <a href="index.html">🏠 返回首页</a>
+    <a href="grade_pages/kindergarten.html">📚 返回幼升小专题</a>
+    <span style="float:right;">Emoji看图写数</span>
+  </div>
+
+  <style>
+    .nav-bar {
+      background-color: #f0f2f5;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .nav-bar a {
+      color: #007acc;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <div id="app">
+    <h1>5以内/10以内 分合混合练习</h1>
+
+    <div class="ctrl">
+      <select v-model="range">
+        <option value="5">5以内</option>
+        <option value="10">10以内</option>
+      </select>
+
+      <select v-model="count">
+        <option value="6">6题</option>
+        <option value="12">12题</option>
+        <option value="18">18题</option>
+      </select>
+
+      <select v-model="cols">
+        <option value="2">两栏</option>
+        <option value="3">三栏</option>
+      </select>
+
+      <button @click="generate">生成题目</button>
+      <button @click="print">打印</button>
+    </div>
+
+    <div class="paper" :class="{cols3:cols==3}" v-if="list.length">
+      <div class="card" v-for="(g,i) in list" :key="i">
+        <!-- 合题型：上空 符号 \/ -->
+        <template v-if="g.type==='he'">
+          <div class="top-row">
+            <div :class="['cell', {blank: g.u0===''}]">{{ g.u0!==''?g.u0:'' }}</div>
+            <div :class="['cell', {blank: g.u1===''}]">{{ g.u1!==''?g.u1:'' }}</div>
+          </div>
+          <div class="slash-box">\/</div>
+          <div class="cell">{{ g.d }}</div>
+        </template>
+
+        <!-- 分题型：下空 符号 /\ -->
+        <template v-if="g.type==='fen'">
+          <div class="cell">{{ g.u }}</div>
+          <div class="slash-box">/\</div>
+          <div class="bottom-row">
+            <div :class="['cell', {blank: g.d0===''}]">{{ g.d0!==''?g.d0:'' }}</div>
+            <div :class="['cell', {blank: g.d1===''}]">{{ g.d1!==''?g.d1:'' }}</div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div v-else style="text-align:center;padding:40px;color:#999">请点击“生成题目”</div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    const {createApp}=Vue;
+    createApp({
+      data(){
+        return{
+          range:'5',
+          count:12,
+          cols:2,
+          list:[]
+        }
+      },
+      methods:{
+        generate(){
+          const n=+this.range;
+          const arr=[];
+          for(let i=0;i<this.count;i++){
+            const isHe=Math.random()<0.5;
+            if(isHe){
+              /* ----- 合：上空 符号 \/ ----- */
+              const c=this.rand(2,n);
+              const a=this.rand(1,c-1);
+              const b=c-a;
+              const blank=Math.floor(Math.random()*2); // 0左空 1右空
+              arr.push({
+                type:'he',
+                u0: blank===0 ? '' : a,
+                u1: blank===1 ? '' : b,
+                d:  c
+              });
+            }else{
+              /* ----- 分：下空 符号 /\ ----- */
+              const c=this.rand(2,n);
+              const a=this.rand(1,c-1);
+              const b=c-a;
+              const blank=Math.floor(Math.random()*2); // 0左空 1右空
+              arr.push({
+                type:'fen',
+                u:  c,
+                d0: blank===0 ? '' : a,
+                d1: blank===1 ? '' : b
+              });
+            }
+          }
+          this.list=arr;
+        },
+        rand(min,max){return Math.floor(Math.random()*(max-min+1))+min;},
+        print(){window.print();}
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

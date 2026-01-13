@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>整十数±一位数口算天天练</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;margin:0;background:#f7f8fa;color:#333}
+    #app{max-width:900px;margin:0 auto;padding:10px}
+    h1{text-align:center;font-size:24px;margin:10px 0}
+    .ctrl{background:#fff;border-radius:8px;padding:10px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .ctrl select,.ctrl button{padding:6px 10px;font-size:14px}
+    .ctrl button{background:#07c160;color:#fff;border:0;border-radius:4px;cursor:pointer}
+    .ctrl button:hover{background:#06a050}
+    .timer{margin-left:auto;font-weight:700;color:#e54847}
+    .paper{background:#fff;border-radius:8px;padding:15px}
+    .paper h2{margin:0 0 10px;font-size:18px}
+    .info{display:flex;gap:20px;margin-bottom:10px;font-size:14px}
+    .info input{padding:4px 6px;border:1px solid #ccc;border-radius:4px;width:120px}
+    .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+    .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 20px}
+    .q-item{display:flex;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0}
+    .cols2 .q-item,.cols3 .q-item{border-bottom:none;border-right:1px solid #eee;padding-right:10px}
+    .q-index{width:36px;text-align:right;margin-right:8px;font-weight:700}
+    .q-body{flex:1;display:flex;align-items:center;gap:6px}
+    .q-input{width:50px;padding:4px 6px;border:1px solid #ccc;border-radius:4px;text-align:center}
+    .ok{color:#07c160}
+    .err{color:#e54847}
+    .score{margin-top:10px;font-size:16px;font-weight:700}
+    @media print{
+      .ctrl{display:none}
+      .info input{border:1px solid #999}
+      .q-input{border:1px solid #999}
+      .q-status{display:none}
+      .cols2{grid-template-columns:1fr 1fr}
+      .cols3{grid-template-columns:1fr 1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+   <div class="nav-bar">
+    <a href="index.html">🏠 返回首页</a>
+    <a href="grade_pages/kindergarten.html">📚 返回幼升小专题</a>
+    <span style="float:right;">Emoji看图写数</span>
+  </div>
+
+  <style>
+    .nav-bar {
+      background-color: #f0f2f5;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .nav-bar a {
+      color: #007acc;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <div id="app">
+    <h1>整十数±一位数口算天天练</h1>
+
+    <div class="ctrl">
+      <select v-model="form.category">
+        <option value="加">整十数+一位数</option>
+        <option value="减">整十数-一位数</option>
+        <option value="混合">混合练习</option>
+      </select>
+
+      <select v-model="form.count">
+        <option value="10">10题</option>
+        <option value="15">15题</option>
+        <option value="20">20题</option>
+        <option value="30">30题</option>
+      </select>
+
+      <select v-model="form.cols">
+        <option value="2">两列</option>
+        <option value="3">三列</option>
+      </select>
+
+      <button @click="generateQuestions">生成题目</button>
+      <button @click="printPaper">打印试卷</button>
+      <div class="timer">用时：{{ time }}秒</div>
+    </div>
+
+    <div class="info">
+      <label>学生姓名：<input v-model="student.name" placeholder="请输入姓名"/></label>
+      <label>班级：<input v-model="student.class" placeholder="请输入班级"/></label>
+    </div>
+
+    <div class="paper" v-if="list.length">
+      <h2>答题区</h2>
+      <div :class="gridClass">
+        <div class="q-item" v-for="(q,i) in list" :key="i">
+          <div class="q-index">{{ i+1 }}.</div>
+          <div class="q-body">
+            {{ q.question }}
+            <input class="q-input" v-model.number="q.userAnswer" @input="checkOne(q)">
+            <span class="q-status" :class="q.cls">{{ q.status }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="score">得分：_________ / {{ list.length }}</div>
+    </div>
+
+    <div v-else style="text-align:center;padding:30px;color:#999">请点击「生成题目」开始练习</div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+    // 生成整十数（10-90）
+    function tens(){return rand(1,9)*10}
+
+    function generateCore(count,category){
+      const arr=[];
+      let lastKey='';
+      for(let i=0;i<count;i++){
+        let a,b,op,key;
+        do{
+          if(category==='加'||(category==='混合'&&Math.random()<0.5)){
+            a=tens();
+            b=rand(1,9);
+            if(a+b>100) continue; // 限制在100以内
+            op='+';
+            key=`${a}+${b}`;
+          }else{
+            a=tens();
+            b=rand(1,Math.min(9,a-1)); // 结果>0
+            op='-';
+            key=`${a}-${b}`;
+          }
+        }while(key===lastKey);
+        lastKey=key;
+        arr.push({question:`${a} ${op} ${b} = `,answer:op==='+'?a+b:a-b});
+      }
+      return arr;
+    }
+
+    const {createApp}=Vue;
+    createApp({
+      data(){
+        return{
+          form:{category:'加',count:15,cols:2},
+          student:{name:'',class:''},
+          list:[],
+          timer:null,
+          time:0
+        }
+      },
+      computed:{
+        gridClass(){return this.form.cols==2?'cols2':'cols3';},
+        score(){return this.list.filter(q=>Number(q.userAnswer)===q.answer).length;}
+      },
+      methods:{
+        generateQuestions(){
+          const core=generateCore(this.form.count,this.form.category);
+          this.list=core.map(q=>({...q,userAnswer:'',status:'',cls:''}));
+          this.resetTimer();
+        },
+        checkOne(q){
+          if(q.userAnswer===''){q.status='';q.cls='';return;}
+          if(Number(q.userAnswer)===q.answer){q.status='✓';q.cls='ok';}
+          else{q.status='✗';q.cls='err';}
+        },
+        resetTimer(){
+          clearInterval(this.timer);this.time=0;
+          this.timer=setInterval(()=>this.time++,1000);
+        },
+        printPaper(){
+          window.print();
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

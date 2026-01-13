@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>计算题大全 - 首页</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f7f8fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* 导航栏样式 */
+    .nav-bar {
+      background-color: #f0f2f5;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .nav-bar a {
+      color: #007acc;
+      text-decoration: none;
+    }
+    
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+    
+    /* 标题区域 */
+    .header {
+      text-align: center;
+      padding: 30px 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 10px;
+      margin: 20px 0;
+      position: relative;
+    }
+    
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .header-icon {
+      font-size: 36px;
+    }
+    
+    /* 广告提示 */
+    .ad-notice {
+      text-align: center;
+      margin: 15px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .ad-notice a {
+      color: #007acc;
+      text-decoration: none;
+    }
+    
+    .ad-notice a:hover {
+      text-decoration: underline;
+    }
+    
+    /* 年级导航 */
+    .grade-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 30px 0;
+    }
+    
+    .grade-button {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .grade-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+    }
+    
+    /* 题目列表 */
+    .exercise-list {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      margin: 30px 0;
+    }
+    
+    .exercise-list h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #2c3e50;
+      border-bottom: 2px solid #e8e8e8;
+      padding-bottom: 10px;
+    }
+    
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px;
+    }
+    
+    .exercise-item {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #4facfe;
+      transition: all 0.3s ease;
+    }
+    
+    .exercise-item:hover {
+      background: #e3f2fd;
+      transform: translateX(5px);
+    }
+    
+    .exercise-item a {
+      color: #2c3e50;
+      text-decoration: none;
+      font-weight: 500;
+      display: block;
+    }
+    
+    .exercise-item a:hover {
+      color: #007acc;
+    }
+    
+    /* 幼升小专区 */
+    .kindergarten-zone {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      border-radius: 10px;
+      padding: 25px;
+      margin: 30px 0;
+      color: white;
+    }
+    
+    .kindergarten-zone h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: white;
+      border-bottom: 2px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+    
+    .kindergarten-zone .exercise-item {
+      background: rgba(255,255,255,0.15);
+      border-left-color: #fff;
+    }
+    
+    .kindergarten-zone .exercise-item:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .grade-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .header h1 {
+        font-size: 28px;
+        flex-direction: column;
+        gap: 8px;
+      }
+      
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .grade-nav {
+        grid-template-columns: 1fr;
+      }
+      
+      .header h1 {
+        font-size: 24px;
+      }
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+      border-top: 1px solid #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-bar">
+    <a href="index.html">🏠 首页</a>
+    <span style="float:right;">计算题大全</span>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>
+        <span class="header-icon">📚</span>
+        计算题大全
+      </h1>
+    </div>
+
+    <div class="ad-notice">
+      <a href="#">在线计算器</a>
+    </div>
+
+    <div class="grade-nav">
+      <a href="#kindergarten" class="grade-button" style="background:linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)">幼升小</a>
+      <a href="#grade1" class="grade-button">一年级</a>
+      <a href="#grade2" class="grade-button">二年级</a>
+      <a href="#grade3" class="grade-button">三年级</a>
+      <a href="#grade4" class="grade-button">四年级</a>
+      <a href="#grade5" class="grade-button">五年级</a>
+      <a href="#grade6" class="grade-button">六年级</a>
+    </div>
+
+    <div class="page-navigation" style="text-align:center; margin:15px 0;">
+      <small style="color:#666;">或查看<a href="grade_pages/kindergarten.html">幼升小独立页面</a> | 
+      <a href="grade_pages/grade1.html">一年级独立页面</a> | 
+      <a href="grade_pages/grade2.html">二年级独立页面</a> | 
+      <a href="grade_pages/grade3.html">三年级独立页面</a> | 
+      <a href="grade_pages/grade4.html">四年级独立页面</a> | 
+      <a href="grade_pages/grade5.html">五年级独立页面</a> | 
+      <a href="grade_pages/grade6.html">六年级独立页面</a></small>
+    </div>
+
+    <!-- 幼升小专区 -->
+    <div class="kindergarten-zone" id="kindergarten">
+      <h2>幼儿园计算题</h2>
+      
+      <!-- 5以内题目 -->
+      <h3 style="margin: 20px 0 15px; color: #ff6b8b;">5以内基础练习</h3>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="5、10以内看图填数字.html">5以内看图写数 (图形题)</a></div>
+        <div class="exercise-item"><a href="10以内相邻数.html">5以内相邻数 (图形题)</a></div>
+        <div class="exercise-item"><a href="5、10以内分.html">5以内分 (图形题)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">5以内加法 (如: 2+3=?)</a></div>
+        <div class="exercise-item"><a href="5、10以内合.html">5以内合 (图形题)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">5以内减法 (如: 5-2=?)</a></div>
+        <div class="exercise-item"><a href="5、10以内分合混合.html">5以内分合混合 (图形题)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">5以内加减混合 (如: 3-2=?, 1+?=3)</a></div>
+        <div class="exercise-item"><a href="数字和算式比大小.html">5以内的数字比大小 (如: 3?2)</a></div>
+        <div class="exercise-item"><a href="5、10以内看图列算式加法.html">5以内看图列式(加法) (图形题)</a></div>
+        <div class="exercise-item"><a href="数字和算式比大小.html">5以内的加减算式比大小 (如: 3-2?1+2)</a></div>
+        <div class="exercise-item"><a href="5、10以内看图列算式减法.html">5以内看图列式(减法) (图形题)</a></div>
+      </div>
+
+      <!-- 6-10加法 -->
+      <h3 style="margin: 25px 0 15px; color: #4ecdc4;">6-10加法练习</h3>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="10以内加减法运算.html">6、7的加法 (如: 3+3=?)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">8、9的加法 (如: 5+4=?)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">10的加法 (如: 4+6=?)</a></div>
+      </div>
+
+      <!-- 6-10减法 -->
+      <h3 style="margin: 25px 0 15px; color: #45b7d1;">6-10减法练习</h3>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="10以内加减法运算.html">6、7的减法 (如: 6-3=?)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">8、9的减法 (如: 8-4=?)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">10的减法 (如: 10-6=?)</a></div>
+      </div>
+
+      <!-- 10以内综合 -->
+      <h3 style="margin: 25px 0 15px; color: #96ceb4;">10以内综合练习</h3>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="5、10以内分.html">10以内分 (图形题)</a></div>
+        <div class="exercise-item"><a href="5、10以内合.html">10以内合 (图形题)</a></div>
+        <div class="exercise-item"><a href="5、10以内分合混合.html">10以内分合混合 (图形题)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">10以内加法 (如: 3+2=?)</a></div>
+        <div class="exercise-item"><a href="10以内相邻数.html">10以内相邻数 (图形题)</a></div>
+        <div class="exercise-item"><a href="5、10以内看图列算式加法.html">10以内看图列式(加法) (图形题)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">10以内减法 (如: 9-5=?)</a></div>
+        <div class="exercise-item"><a href="5、10以内看图列算式减法.html">10以内看图列式(减法) (图形题)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">10以内加减混合 (如: 3-2=?, 1+?=3)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">10以内连加连减 (如: 8-4-2=?, 5+?-1=9)</a></div>
+        <div class="exercise-item"><a href="10以内加减法运算.html">10以内加减综合运算 (如: 8-2=?, 8+2-?=3)</a></div>
+        <div class="exercise-item"><a href="数字和算式比大小.html">10以内的数字比大小 (如: 8?2)</a></div>
+        <div class="exercise-item"><a href="数字和算式比大小.html">10以内的加减算式比大小</a></div>
+      </div>
+
+      <!-- 其他基础认知 -->
+      <h3 style="margin: 25px 0 15px; color: #feca57;">基础认知练习</h3>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="时分秒时钟图形.html">时钟图形认知</a></div>
+        <div class="exercise-item"><a href="元角分的换算.html">元角分的换算</a></div>
+      </div>
+    </div>
+
+    <!-- 一年级题目 -->
+    <div class="exercise-list" id="grade1">
+      <h2>一年级计算题</h2>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="100以内加减法填空.html">100以内加减法填空</a></div>
+        <div class="exercise-item"><a href="20以内加减法混合运算.html">20以内加减法混合运算</a></div>
+        <div class="exercise-item"><a href="20以内进位加法.html">20以内进位加法</a></div>
+        <div class="exercise-item"><a href="50以内不进位加法运算.html">50以内不进位加法运算</a></div>
+        <div class="exercise-item"><a href="50以内不退位减法运算.html">50以内不退位减法运算</a></div>
+        <div class="exercise-item"><a href="50以内进退位加减混合运算.html">50以内进退位加减混合运算</a></div>
+        <div class="exercise-item"><a href="50以内退位减法.html">50以内退位减法</a></div>
+        <div class="exercise-item"><a href="凑十法.html">凑十法</a></div>
+        <div class="exercise-item"><a href="连加.html">连加</a></div>
+        <div class="exercise-item"><a href="连减.html">连减</a></div>
+        <div class="exercise-item"><a href="两位数 ± 一位数.html">两位数 ± 一位数</a></div>
+        <div class="exercise-item"><a href="两位数±整十.html">两位数±整十</a></div>
+        <div class="exercise-item"><a href="平十法.html">平十法</a></div>
+        <div class="exercise-item"><a href="破十法.html">破十法</a></div>
+        <div class="exercise-item"><a href="整十数±一位数.html">整十数±一位数</a></div>
+        <div class="exercise-item"><a href="整十数±整十数.html">整十数±整十数</a></div>
+      </div>
+    </div>
+
+    <!-- 二年级题目 -->
+    <div class="exercise-list" id="grade2">
+      <h2>二年级计算题</h2>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="二年级/1-9乘法口诀表.html">1-9乘法口诀表</a></div>
+        <div class="exercise-item"><a href="二年级/10以内除加混合运算.html">10以内除加混合运算</a></div>
+        <div class="exercise-item"><a href="二年级/10以内连乘（前两位积＜10）.html">10以内连乘（前两位积＜10）</a></div>
+        <div class="exercise-item"><a href="二年级/10以内连乘连除综合.html">10以内连乘连除综合</a></div>
+        <div class="exercise-item"><a href="二年级/10以内连除.html">10以内连除</a></div>
+        <div class="exercise-item"><a href="二年级/10以内整数乘除混合运算.html">10以内整数乘除混合运算</a></div>
+        <div class="exercise-item"><a href="二年级/689除法.html">689除法</a></div>
+        <div class="exercise-item"><a href="二年级/表内乘加混合运算.html">表内乘加混合运算</a></div>
+        <div class="exercise-item"><a href="二年级/乘除混合运算.html">乘除混合运算</a></div>
+        <div class="exercise-item"><a href="二年级/带小括号的乘除法.html">带小括号的乘除法</a></div>
+        <div class="exercise-item"><a href="二年级/和差为零的二三位加减法.html">和差为零的二三位加减法</a></div>
+        <div class="exercise-item"><a href="二年级/两位数与两位数不进退位加减.html">两位数与两位数不进退位加减</a></div>
+        <div class="exercise-item"><a href="二年级/时间比大小.html">时间比大小</a></div>
+        <div class="exercise-item"><a href="二年级/时间单位换算天天练.html">时间单位换算天天练</a></div>
+        <div class="exercise-item"><a href="二年级/有余数的除法.html">有余数的除法</a></div>
+        <div class="exercise-item"><a href="二年级/长度单位换算天天练.html">长度单位换算天天练</a></div>
+        <div class="exercise-item"><a href="二年级/整百的进退位加减法.html">整百的进退位加减法</a></div>
+        <div class="exercise-item"><a href="二年级/整千数加法口算天天练（和≤1万）.html">整千数加法口算天天练（和≤1万）</a></div>
+        <div class="exercise-item"><a href="二年级/整千数减法口算天天练.html">整千数减法口算天天练</a></div>
+        <div class="exercise-item"><a href="二年级/整十进退位加减法.html">整十进退位加减法</a></div>
+        <div class="exercise-item"><a href="二年级/整十数减两位数.html">整十数减两位数</a></div>
+      </div>
+    </div>
+
+    <!-- 三年级题目 -->
+    <div class="exercise-list" id="grade3">
+      <h2>三年级计算题</h2>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="二年级/三年级/23位加减法.html">23位加减法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/2位数连续乘以一位数.html">2位数连续乘以一位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/百以内加减乘除比大小.html">百以内加减乘除比大小</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/百以内两位数连减两位数的减法.html">百以内两位数连减两位数的减法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/简单的单位换算.html">简单的单位换算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/简单的时间换算.html">简单的时间换算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/两位数除以一位数.html">两位数除以一位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/千以内数字比大小.html">千以内数字比大小</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/三位数内两位数和整十整百除以一位数.html">三位数内两位数和整十整百除以一位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/万以内的加减法.html">万以内的加减法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/尾数为零的三位数乘法.html">尾数为零的三位数乘法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/一位数乘以整十和23位数.html">一位数乘以整十和23位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/一位数除三位数的除法（商中间有0.html">一位数除三位数的除法（商中间有0）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/一位数的四则运算.html">一位数的四则运算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/有余数的一位数除法.html">有余数的一位数除法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/余数有一位小数的除法.html">余数有一位小数的除法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/长方形正方形的面积.html">长方形正方形的面积</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/长方形正方形根据周长求边长.html">长方形正方形根据周长求边长</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/长方形正方形求周长.html">长方形正方形求周长</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/整百数连续除以一位数.html">整百数连续除以一位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/整百整十相乘.html">整百整十相乘</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/整十乘以两位数及两位数相乘.html">整十乘以两位数及两位数相乘</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/正方形长方形已知面积求边长.html">正方形长方形已知面积求边长</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/中间是0末尾是0的三位数乘1位数.html">中间是0末尾是0的三位数乘1位数</a></div>
+      </div>
+    </div>
+
+    <!-- 四年级题目 -->
+    <div class="exercise-list" id="grade4">
+      <h2>四年级计算题</h2>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="二年级/三年级/四年级/比较千以内的算式大小比较.html">比较千以内的算式大小比较</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/几百几十数乘一位数.html">几百几十数乘一位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/几十几百乘以一位数.html">几十几百乘以一位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/两位数乘以三位数.html">两位数乘以三位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/两位数乘以一位数.html">两位数乘以一位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/两位数的四则运算.html">两位数的四则运算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/千以内凑整加法巧算.html">千以内凑整加法巧算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/千以内带括号的四则运算.html">千以内带括号的四则运算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/千以内的四则运算.html">千以内的四则运算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/巧用乘法分配律.html">巧用乘法分配律</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/三位数除两位数（尾数均为0）.html">三位数除两位数（尾数均为0）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/三位数除以两位数.html">三位数除以两位数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/三位数除以整十数.html">三位数除以整十数</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/小数的保留.html">小数的保留</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/小数的加法和减法.html">小数的加法和减法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/小数点加减法.html">小数点加减法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/以万和亿做单位的近似数认识.html">以万和亿做单位的近似数认识</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/应用加法交换律和结合律简便计算.html">应用加法交换律和结合律简便计算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/运用运算律巧算.html">运用运算律巧算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/整十除以整十.html">整十除以整十</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/整十数除几百几十数.html">整十数除几百几十数</a></div>
+      </div>
+    </div>
+
+    <!-- 五年级题目 -->
+    <div class="exercise-list" id="grade5">
+      <h2>五年级计算题</h2>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/10以内小数×整数乘法天天练.html">10以内小数×整数乘法天天练</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/10以内小数乘法，除法混运算.html">10以内小数乘法，除法混运算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/10以内小数乘法.html">10以内小数乘法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/10以内小数乘整十整百数的乘法.html">10以内小数乘整十整百数的乘法</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/10以内小数除法（商保留整数）.html">10以内小数除法（商保留整数）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/10以内小数加减乘混合.html">10以内小数加减乘混合</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/20以内的小数除法，商保留一位小数的除法运算.html">20以内的小数除法，商保留一位小数的除法运算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/20以内的小数除法，商保留整数的除法运算.html">20以内的小数除法，商保留整数的除法运算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/20以内小数除法（商保留两位小数）.html">20以内小数除法（商保留两位小数）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/π × 整数 计算练习（π 取 3.14）.html">π × 整数 计算练习（π 取 3.14）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/平行四边形面积计算.html">平行四边形面积计算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/平行四边形求边长（已知面积和高）.html">平行四边形求边长（已知面积和高）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/平行四边形求高（已知底和面积）.html">平行四边形求高（已知底和面积）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/三角形面积计算（已知底和高）.html">三角形面积计算（已知底和高）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/三角形求底（已知面积和高）.html">三角形求底（已知面积和高）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/三角形求高（已知面积和底）.html">三角形求高（已知面积和底）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/梯形面积计算.html">梯形面积计算</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/梯形求高（已知上下底之和与面积）.html">梯形求高（已知上下底之和与面积）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/梯形求上下底之和（已知高与面积）.html">梯形求上下底之和（已知高与面积）</a></div>
+      </div>
+    </div>
+
+    <!-- 六年级题目 -->
+    <div class="exercise-list" id="grade6">
+      <h2>六年级计算题</h2>
+      <div class="exercise-grid">
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/六年级/小数与百分数互化练习.html">小数与百分数互化练习</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/六年级/已知底面积求圆的体积.html">已知底面积求圆的体积</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/六年级/圆的面积(π=3.1）.html">圆的面积(π=3.1）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/六年级/圆的周长计算练习（π 取 3.14）.html">圆的周长计算练习（π 取 3.14）</a></div>
+        <div class="exercise-item"><a href="二年级/三年级/四年级/五年级/六年级/圆锥体积计算练习.html">圆锥体积计算练习</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 平滑滚动到对应年级
+    document.querySelectorAll('.grade-button').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = button.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

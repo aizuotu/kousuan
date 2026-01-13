@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>凑十法模板（背景图版）</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+    #app {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      margin: 10px 0;
+    }
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .ctrl select,
+    .ctrl button {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    .ctrl button {
+      background: #07c160;
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .ctrl button:hover {
+      background: #06a050;
+    }
+    .paper {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), 1fr);
+      gap: 30px;
+    }
+    .card {
+      width: 180px;
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    /* 背景图 */
+    .bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* 数字格子：覆盖在背景图上 */
+    .cell {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      box-sizing: border-box;
+      line-height: 40px; /* 确保文字垂直居中 */
+    }
+
+    /* 第一个加数位置 —— 精确对齐 */
+    .a-cell {
+      left: 10px;
+      top: 27px;
+      transform: translateY(2px); /* 微调，确保居中 */
+    }
+
+    /* 第二个加数位置 —— 精确对齐 */
+    .b-cell {
+      left: 70px;
+      top: 27px;
+      transform: translateY(2px); /* 微调，确保居中 */
+    }
+
+    @media print {
+      .ctrl { display: none; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+   <div class="nav-bar">
+    <a href="index.html">🏠 返回首页</a>
+    <a href="grade_pages/kindergarten.html">📚 返回幼升小专题</a>
+    <span style="float:right;">Emoji看图写数</span>
+  </div>
+
+  <style>
+    .nav-bar {
+      background-color: #f0f2f5;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .nav-bar a {
+      color: #007acc;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <div id="app">
+    <h1>凑十法模板（背景图版）</h1>
+
+    <div class="ctrl">
+      <select v-model="count">
+        <option value="6">6题</option>
+        <option value="9">9题</option>
+        <option value="12">12题</option>
+      </select>
+      <select v-model="cols">
+        <option value="2">2列</option>
+        <option value="3">3列</option>
+      </select>
+      <button @click="generate">生成题目</button>
+      <button @click="print">打印</button>
+    </div>
+
+    <div class="paper" v-if="list.length" :style="{ '--cols': cols }">
+      <div class="card" v-for="(g, i) in list" :key="i">
+        <!-- 背景图 -->
+        <img class="bg-img" src="./未标题-1.png" alt="凑十法模板">
+
+        <!-- 第一个加数 -->
+        <div class="cell a-cell">{{ g.a }}</div>
+
+        <!-- 第二个加数 -->
+        <div class="cell b-cell">{{ g.b }}</div>
+      </div>
+    </div>
+
+    <div v-else style="text-align:center;padding:40px;color:#999">请点击“生成题目”</div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return {
+          count: 6,
+          cols: 3,
+          list: []
+        };
+      },
+      methods: {
+        generate() {
+          const arr = [];
+          for (let i = 0; i < this.count; i++) {
+            const a = this.rand(2, 9);
+            const b = this.rand(11 - a, 9);
+            arr.push({ a, b });
+          }
+          this.list = arr;
+        },
+        rand(min, max) {
+          return Math.floor(Math.random() * (max - min + 1)) + min;
+        },
+        print() {
+          window.print();
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
+
+

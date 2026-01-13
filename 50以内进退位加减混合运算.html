@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>50以内进退位加减混合运算</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", SimSun, sans-serif;
+      margin: 20px;
+      background-color: #fff;
+      color: #333;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .select-box {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .btn {
+      padding: 8px 16px;
+      background-color: #00b34d;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn:hover {
+      background-color: #00963c;
+    }
+    #output {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-top: 15px;
+    }
+    .problem-container {
+      width: 200px;
+      height: 180px;
+      position: relative;
+      background-image: url('./未标题-4.png'); /* 替换为实际图片路径 */
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #ddd;
+    }
+    .num-a { position: absolute; top: 20px; left: 36px; font-size: 18px; font-weight: bold; }
+    .op { position: absolute; top: 20px; left: 75px; font-size: 18px; font-weight:bold}
+    .num-b { position: absolute; top: 20px; left: 90px; font-size: 18px; }
+    .num-hint1 { position: absolute; top: 68px; left: 10px; font-size: 18px; }
+    .num-hint2 { position: absolute; top: 68px; left: 70px; font-size: 18px; }
+    .hint-op { position: absolute;
+    top: 90px;
+    left: 80px;
+    font-size: 20px; }
+
+    
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #output {
+        grid-template-columns: repeat(3, 1fr); /* 打印时调整列数 */
+        gap: 20px;
+      }
+      .problem-container {
+        width: 180px;
+        height: 160px;
+      }
+      .num-a, .op, .num-b, .num-hint1, .num-hint2 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+ <div class="nav-bar">
+    <a href="index.html">🏠 返回首页</a>
+    <a href="grade_pages/kindergarten.html">📚 返回幼升小专题</a>
+    <span style="float:right;">Emoji看图写数</span>
+  </div>
+
+  <style>
+    .nav-bar {
+      background-color: #f0f2f5;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #666;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+    }
+    .nav-bar a {
+      color: #007acc;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .nav-bar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+<div class="container">
+  <div class="header">50以内进退位加减法混合训练</div>
+
+  <div class="controls">
+    <select id="count" class="select-box">
+      <option value="6">6题</option>
+      <option value="9">9题</option>
+      <option value="12">12题</option>
+    </select>
+    <select id="cols" class="select-box">
+      <option value="2">2列</option>
+      <option value="3">3列</option>
+    </select>
+    <button class="btn" onclick="generate()">生成题目</button>
+    <button class="btn" onclick="window.print()">打印</button>
+  </div>
+
+  <div id="output">请点击「生成题目」开始练习</div>
+</div>
+
+<script>
+  function isCarryAdd(a, b) {
+    return (a % 10 + b % 10) >= 10;
+  }
+  function isBorrowSub(a, b) {
+    return (a % 10) < (b % 10);
+  }
+
+  function makeProblem() {
+    let tries = 0;
+    while (tries++ < 200) {
+      const isAdd = Math.random() > 0.5;
+      if (isAdd) {
+        const a = Math.floor(Math.random() * 49) + 1;
+        const b = Math.floor(Math.random() * (50 - a)) + 1;
+        if (a + b <= 50 && isCarryAdd(a, b)) {
+          const need = 10 - (b % 10);
+          const part1 = a - need;
+          const part2 = need;
+          return { a, op: '+', b, hint1: part1, hint2: part2, hintOp: '+' };
+        }
+      } else {
+        const a = Math.floor(Math.random() * 49) + 2;
+        const b = Math.floor(Math.random() * (a - 1)) + 1;
+        if (isBorrowSub(a, b)) {
+          const part1 = (a % 10) + 10;
+          const part2 = '';
+          return { a, op: '-', b, hint1: part1, hint2: part2, hintOp: '-' };
+        }
+      }
+    }
+    return { a: 16, op: '+', b: 17, hint1: 13, hint2: 3, hintOp: '+' };
+  }
+
+  function generate() {
+    const count = parseInt(document.getElementById('count').value);
+    const cols = parseInt(document.getElementById('cols').value);
+
+    const problems = [];
+    for (let i = 0; i < count; i++) {
+      problems.push(makeProblem());
+    }
+
+    const output = document.getElementById('output');
+    output.innerHTML = '';
+    output.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+    problems.forEach(p => {
+      const container = document.createElement('div');
+      container.className = 'problem-container';
+
+      const aSpan = document.createElement('div');
+      aSpan.className = 'num-a';
+      aSpan.textContent = p.a;
+
+      const opSpan = document.createElement('div');
+      opSpan.className = 'op';
+      opSpan.textContent = p.op;
+
+      const bSpan = document.createElement('div');
+      bSpan.className = 'num-b';
+      bSpan.textContent = p.b;
+
+      const hint1Span = document.createElement('div');
+      hint1Span.className = 'num-hint1';
+      hint1Span.textContent = p.hint1;
+
+      const hint2Span = document.createElement('div');
+      hint2Span.className = 'num-hint2';
+      hint2Span.textContent = p.hint2;
+
+      const hintOpSpan = document.createElement('div');
+      hintOpSpan.className = 'hint-op';
+      hintOpSpan.textContent = p.hintOp;
+
+      container.appendChild(aSpan);
+      container.appendChild(opSpan);
+      container.appendChild(bSpan);
+      container.appendChild(hint1Span);
+      container.appendChild(hint2Span);
+      container.appendChild(hintOpSpan);
+
+      output.appendChild(container);
+    });
+  }
+
+  // 页面加载完成后自动生成题目
+  window.onload = generate;
+</script>
+
+</body>
+</html>
